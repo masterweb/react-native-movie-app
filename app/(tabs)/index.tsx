@@ -14,7 +14,7 @@ export default function Index() {
     data: movies,
     loading: moviesLoading,
     error: moviesError,
-  } = useFetch(() => fetchMovies({ query: "lord of the rings" }));
+  } = useFetch(() => fetchMovies({ query: "" }));
 
   return (
     <View className="flex-1 bg-primary">
@@ -40,6 +40,8 @@ export default function Index() {
           ) : (
             <View className="flex-1 mt-5">
               <SearchBar
+                value=""
+                onChangeText={() => {}}
                 onPress={() => router.push("/search")}
                 placeholder="Search for a movie"
               />
